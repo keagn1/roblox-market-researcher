@@ -12,4 +12,3 @@ const put = (n, rows) => fs.writeFileSync(`out/${n}.json`, JSON.stringify({ rows
 put('games', games);
 put('niches', niches);
 put('reading', [{ read, earning_games: snap.charts['top-earning'].length, trending_games: snap.charts['top-trending'].length }]);
-if (fs.existsSync('data/ideas.json')) fs.writeFileSync('out/ideas.json', JSON.stringify({ rows: JSON.parse(fs.readFileSync('data/ideas.json', 'utf8')) }));
