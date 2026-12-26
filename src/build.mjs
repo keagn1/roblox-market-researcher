@@ -12,5 +12,5 @@ const put = (n, rows) => fs.writeFileSync(`out/${n}.json`, JSON.stringify({ rows
 put('games', games);
 put('niches', niches);
 put('reading', [{ read, earning_games: snap.charts['top-earning'].length, trending_games: snap.charts['top-trending'].length }]);
-const keep = ({ id, place, name, niche, players, likes_pct, is_new, earning_rank, trending_rank }) => ({ id, place, name, niche, players, likes_pct, is_new, earning_rank, trending_rank });
+const keep = ({ id, place, name, niche, players, likes_pct, is_new, is_og, earning_rank, trending_rank }) => ({ id, place, name, niche, players, likes_pct, is_new, is_og, earning_rank, trending_rank });
 fs.writeFileSync('out/charts.json', JSON.stringify({ at: snap.at, read, games: games.map(keep), niches }));

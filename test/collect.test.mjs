@@ -47,6 +47,14 @@ test('uses the real creation date', () => {
   assert.equal(isNew({ id: 1, created: '2026-12-01T00:00:00Z' }, '2026-12-26T00:00:00Z'), true);
   assert.equal(isNew({ id: 99999999999, created: '2020-12-01T00:00:00Z' }, '2026-12-26T00:00:00Z'), false);
 });
+test('old giants never change a niche score', () => {
+  const at = '2026-12-26T00:00:00Z';
+  const g = (id, created, players) => ({ id, name: `Hero ${id}`, genre: 'RPG', players, up: 9, down: 1, created });
+  const fresh = [1, 2, 3, 4].map((i) => g(i, '2026-12-01T00:00:00Z', 100));
+  const og = g(99, '2019-01-01T00:00:00Z', 9e6);
+  const run = (earning) => analyze({ at, charts: { 'top-earning': earning, 'top-trending': fresh } }).niches;
+  assert.deepEqual(run([og, ...fresh]).map(({ best_new_rank, ...n }) => n), run(fresh).map(({ best_new_rank, ...n }) => n));
+});
 test('counts a real reading correctly', () => {
   const snap = JSON.parse(fs.readFileSync('data/latest.json'));
   const { games, niches } = analyze(snap);
