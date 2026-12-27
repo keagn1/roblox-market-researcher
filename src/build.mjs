@@ -14,3 +14,8 @@ put('niches', niches);
 put('reading', [{ read, earning_games: snap.charts['top-earning'].length, trending_games: snap.charts['top-trending'].length }]);
 const keep = ({ id, place, name, niche, players, likes_pct, is_new, is_og, earning_rank, trending_rank }) => ({ id, place, name, niche, players, likes_pct, is_new, is_og, earning_rank, trending_rank });
 fs.writeFileSync('out/charts.json', JSON.stringify({ at: snap.at, read, games: games.map(keep), niches }));
+if (fs.existsSync('data/searches.json')) {
+  const s = JSON.parse(fs.readFileSync('data/searches.json', 'utf8'));
+  const list = s.searches.filter((x) => x.text.split(' ').length > 1).sort((a, b) => b.trending - a.trending || a.place - b.place);
+  fs.writeFileSync('out/searches.json', JSON.stringify({ searches_at: s.at, searches: list.map(({ text, trending }) => (trending ? { text, trending } : { text })) }));
+}
